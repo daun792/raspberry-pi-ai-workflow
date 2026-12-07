@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-11-22T21:15:37.838657+09:00",
+  "scope": "실제 VLM을 사용하는 A4 라우트 직접 호출 2건; 이미지 내용 정확도 전체 평가는 아님",
+  "model": "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "results": [
+    {
+      "input": "source\\2회차_day1\\samples\\sample.jpg",
+      "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+      "description": "화면 오른쪽에 파란 버스가 서 있다. 가운데에 사람이 있다, 장애물 없음.",
+      "checks": {
+        "korean": true,
+        "one_sentence": false,
+        "max_40_chars": false,
+        "two_or_three_sentences": true,
+        "obstacle_suffix": true
+      },
+      "format_ok": true
+    },
+    {
+      "input": "source\\2회차_day1\\samples\\sample2.jpg",
+      "sha256": "16d73869e3267a7d4ed00de8e860833bd1657c1b252e94c0c348277adc7b6edb",
+      "description": "화면 왼쪽에 남자가 있다. 가운데에 남자가 있다, 장애물 없음.",
+      "checks": {
+        "korean": true,
+        "one_sentence": false,
+        "max_40_chars": true,
+        "two_or_three_sentences": true,
+        "obstacle_suffix": true
+      },
+      "format_ok": true
+    }
+  ]
+}

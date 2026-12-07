@@ -1,0 +1,10 @@
+.venv/
+.runtime/
+.test-tmp/
+__pycache__/
+*.py[cod]
+models/*.gguf
+Ultralytics/
+artifacts/
+.env
+.env.*

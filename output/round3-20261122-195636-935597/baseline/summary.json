@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-11-22T19:56:36.973428+09:00",
+  "ended_at": "2026-11-22T19:56:37.267786+09:00",
+  "url": "http://127.0.0.1:8034",
+  "quick": true,
+  "groups": {
+    "baseline43": {
+      "passed": 9,
+      "total": 9
+    },
+    "input_regression": {
+      "passed": 21,
+      "total": 21
+    }
+  },
+  "baseline_expected_checks": 9,
+  "baseline_check_count_valid": true,
+  "passed": 30,
+  "total": 30,
+  "eight_questions": {
+    "measured": 0,
+    "before_rules_correct": 0,
+    "after_rules_correct": 0,
+    "rows": [],
+    "method": "동일 응답의 서버 parsed(파서 적용 후/규칙 전)와 final(규칙 후) 비교. 별도 모델 실행의 전후 비교가 아니다. ask의 steps 유무는 선택 정확도에서 동등하다."
+  },
+  "quality_observation_count": 0,
+  "limitations": [
+    "실제 HTTP/모델 응답의 관측치다. 모델 원문을 특정 도구로 강제하지 않는다.",
+    "잘린 JSON/모르는 도구/describe 강제 분기는 단위 테스트에서 검증한다.",
+    "A3/A4는 제공 sample.jpg, A5는 별도 통제 Text를 사용한다. 실제 손/웹캠 시연이 아니다.",
+    "인원수 내용 품질 관찰은 API 형식/행동 PASS 점수에 합산하지 않는다."
+  ],
+  "all_passed": true
+}

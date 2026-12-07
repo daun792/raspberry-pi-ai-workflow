@@ -1,0 +1,210 @@
+{
+  "scope": "device",
+  "all_requirements_verified": false,
+  "results": [
+    {
+      "id": "A1-A5-baseline",
+      "title": "2회차 API 검증기 전체 검사",
+      "status": "PASS",
+      "detail": "상세 증거: output\\round3-20261122-195938-848299\\baseline"
+    },
+    {
+      "id": "A6-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A7-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A8-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A9-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A6-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'camera_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A7-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A8-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A9-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A5-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_llm_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "D1-stream",
+      "title": "MJPEG 스트림 응답 시작",
+      "status": "PASS",
+      "detail": "HTTP 200; multipart/x-mixed-replace; boundary=FRAME; 첫 데이터 512 bytes"
+    },
+    {
+      "id": "A6-stream",
+      "title": "MJPEG 스트림 응답 시작",
+      "status": "PASS",
+      "detail": "HTTP 200; multipart/x-mixed-replace; boundary=FRAME; 첫 데이터 512 bytes"
+    },
+    {
+      "id": "D2-17",
+      "title": "기기 LED 요청 응답",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "D2-27",
+      "title": "기기 LED 요청 응답",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "D3-response",
+      "title": "OLED 요청 응답",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True, 'oled': 'shown'}"
+    },
+    {
+      "id": "A7-right",
+      "title": "PC에서 LED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "A7-left",
+      "title": "PC에서 LED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "A8-left",
+      "title": "PC에서 OLED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "A8-right",
+      "title": "PC에서 OLED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "A8-up",
+      "title": "PC에서 OLED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "A8-down",
+      "title": "PC에서 OLED 요청",
+      "status": "PASS",
+      "detail": "HTTP 200; {'ok': True}"
+    },
+    {
+      "id": "D4-response",
+      "title": "음성 최신 결과 형식",
+      "status": "PASS",
+      "detail": "HTTP 200; {'seq': 0, 'text': '', 'session_id': '83d511ade9cd474db929855a6a2c4a40'}"
+    },
+    {
+      "id": "A9-response",
+      "title": "음성 최신 결과 형식",
+      "status": "PASS",
+      "detail": "HTTP 200; {'seq': 0, 'text': '', 'session_id': '83d511ade9cd474db929855a6a2c4a40'}"
+    },
+    {
+      "id": "D5-format",
+      "title": "기기 LLM 응답 형식",
+      "status": "PASS",
+      "detail": "HTTP 200; {'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '답변'}"
+    },
+    {
+      "id": "A5-device",
+      "title": "기기 LLM 및 방향 이동 규칙",
+      "status": "PASS",
+      "detail": "HTTP 200; {'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '오른쪽으로 이동합니다.', 'need_more_info': False, 'user_content': '[YOLO 객체 인식] 미제공\\n[VLM 장면 설명] 미제공\\n[손 제스처] 가리키는 방향: 인식 불가\\n[출처 비교] {\"conflict\": false, \"yolo_people\": null, \"vlm_people\": null, \"vlm_quote\": \"\", \"status\": \"비교 불가\"}\\n\\n[사용자 질문] 오른쪽으로 2칸 가', 'parsed': {'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '오른쪽으로 2칸 이동합니다.'}, 'raw_output': '{\"tool\": \"move\", \"args\": {\"direction\": \"right\", \"steps\": 2}, \"message\": \"OK\"}', 'source_comparison': {'conflict': False, 'yolo_people': None, 'vlm_people': None, 'vlm_quote': '', 'status': '비교 불가'}, 'elapsed_ms': 6154.35}"
+    },
+    {
+      "id": "A5-voice",
+      "title": "기기 LLM 및 방향 이동 규칙",
+      "status": "PASS",
+      "detail": "HTTP 200; {'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '오른쪽으로 이동합니다.', 'need_more_info': False, 'user_content': '[YOLO 객체 인식] 미제공\\n[VLM 장면 설명] 미제공\\n[손 제스처] 가리키는 방향: 인식 불가\\n[출처 비교] {\"conflict\": false, \"yolo_people\": null, \"vlm_people\": null, \"vlm_quote\": \"\", \"status\": \"비교 불가\"}\\n\\n[사용자 질문] 오른쪽으로 2칸 가', 'parsed': {'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '오른쪽으로 2칸 이동합니다.'}, 'raw_output': '{\"tool\": \"move\", \"args\": {\"direction\": \"right\", \"steps\": 2}, \"message\": \"OK\"}', 'source_comparison': {'conflict': False, 'yolo_people': None, 'vlm_people': None, 'vlm_quote': '', 'status': '비교 불가'}, 'elapsed_ms': 3244.88}"
+    },
+    {
+      "id": "D1-physical",
+      "title": "실제 카메라 영상과 대시보드 스냅샷 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D2-physical",
+      "title": "좌우 LED 점멸 직접 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D3-physical",
+      "title": "OLED 네 방향 표시 직접 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D4-speech",
+      "title": "PTT 발화와 STT 텍스트 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F301",
+      "title": "텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F302",
+      "title": "음성 되묻기와 후속 답변 시나리오",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F303",
+      "title": "화면의 연결·처리 상태 및 장애 후 history 보존",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "R6-R10",
+      "title": "기기 탭 실제 UI 출력 및 모든 규칙 세부 항목",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    }
+  ]
+}

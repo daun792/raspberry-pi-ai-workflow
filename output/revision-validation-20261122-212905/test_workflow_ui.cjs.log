@@ -1,0 +1,18 @@
+PASS F305 complete sequence sends once and moves exactly three cells
+PASS F305 incomplete input and five-second timeout do not submit
+PASS F305 completed input waits for hand removal beyond five seconds
+PASS F305 recognition error cannot count as hand removal
+PASS F305 manual request cancels active sequence and blocks automatic duplicate
+PASS submission entry rejects duplicate events while request is pending
+PASS each successful turn retains only its latest pair including final move and describe
+PASS repeated ask turns remain bounded to one pair
+PASS new conversation clears idle context but preserves answers and robot path
+PASS new conversation cannot reset context while submission is busy
+PASS A3 and A4 time out after 180 seconds without accepting late results
+PASS A5 timeout unlocks input preserves ask context and ignores late move
+PASS unexpected capture rejection unlocks input and preserves context
+PASS network error preserves pending ask context and unlocks submission
+PASS 8x8 boundary wall stop and backtracking preserve actual path and logs
+PASS wall generation remains connected when all random attempts fail
+16/16 PASS
+

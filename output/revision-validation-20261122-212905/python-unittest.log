@@ -1,0 +1,750 @@
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+추가 API 시나리오: voice는 API 출처 값이며 실제 PTT 발화가 아닙니다. 모델 응답은 실행마다 달라질 수 있으므로 결과는 해당 실행의 관측값입니다.
+[PASS] R9-source-comparison: 동일 입력의 device/voice API 비교 - device: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '이동합니다.', 'need_more_info': False}; voice: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'message': '이동합니다.', 'need_more_info': False}; 실제 PTT 미검사
+[PASS] R5-direction: 합성 되묻기 이력과 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 2}, 'message': '이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[PASS] R5-guess: 합성 방향 제안과 승인 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'up', 'steps': 2}, 'message': '이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[PASS] R5-empty-args: 칸 수 없는 되묻기의 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 1}, 'message': '이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[PASS] R5-guess-correction: 칸 수 없는 제안에 다른 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 1}, 'message': '이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[PASS] R8-then: 연속 이동 API 응답 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '오른쪽 → 위 순서로 이동합니다.', 'need_more_info': False}; 실제 OLED/LED 순서 미검사
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+추가 API 시나리오: voice는 API 출처 값이며 실제 PTT 발화가 아닙니다. 모델 응답은 실행마다 달라질 수 있으므로 결과는 해당 실행의 관측값입니다.
+[FAIL] R9-source-comparison: 동일 입력의 device/voice API 비교 - device: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; voice: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 실제 PTT 미검사
+[FAIL] R5-direction: 합성 되묻기 이력과 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-guess: 합성 방향 제안과 승인 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-empty-args: 칸 수 없는 되묻기의 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-guess-correction: 칸 수 없는 제안에 다른 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R8-then: 연속 이동 API 응답 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 1}, 'message': '오른쪽으로 1칸 이동합니다.', 'need_more_info': False}; 실제 OLED/LED 순서 미검사
+[SKIP] A1-A5-baseline: 2회차 API 기존 검사 - 기기 오류 응답 부분 검사에서 생략
+[SKIP] D1-D5-http: 기기 정상 동작 HTTP 검사 - 기기 오류 응답 부분 검사에서 생략
+[PASS] D2-invalid-pin: invalid pin
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpsceplqif\result; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[PASS] D2-invalid-pin: 기기 LED 잘못된 핀 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] D3-empty-text: 기기 OLED 빈 글자 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] D5-invalid-json: 기기 LLM 잘못된 JSON - HTTP 400; response={'error': 'invalid_json'}
+[PASS] D5-empty-content: 기기 LLM 빈 내용 - HTTP 400; response={'error': 'empty_user_content'}
+[FAIL] D2-invalid-pin: 기기 LED 잘못된 핀 - HTTP 200; response={'ok': True}
+[FAIL] D3-empty-text: 기기 OLED 빈 글자 - HTTP 200; response={'ok': True}
+[FAIL] D5-invalid-json: 기기 LLM 잘못된 JSON - HTTP 200; response={'ok': True}
+[FAIL] D5-empty-content: 기기 LLM 빈 내용 - HTTP 200; response={'ok': True}
+추가 API 시나리오: voice는 API 출처 값이며 실제 PTT 발화가 아닙니다. 모델 응답은 실행마다 달라질 수 있으므로 결과는 해당 실행의 관측값입니다.
+[FAIL] R9-source-comparison: 동일 입력의 device/voice API 비교 - device: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; voice: HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 실제 PTT 미검사
+[FAIL] R5-direction: 합성 되묻기 이력과 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-guess: 합성 방향 제안과 승인 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'up', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-empty-args: 칸 수 없는 되묻기의 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R5-guess-correction: 칸 수 없는 제안에 다른 방향 답변 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'left', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 합성 이력·API 입력
+[FAIL] R8-then: 연속 이동 API 응답 - HTTP 200; response={'tool': 'move', 'args': {'direction': 'right', 'steps': 2}, 'then': [{'direction': 'up', 'steps': 1}], 'message': '위 → 오른쪽 순서로 이동합니다.', 'need_more_info': False}; 실제 OLED/LED 순서 미검사
+[PASS] D5-empty-content: D5-empty-content - 모의 자동 검사
+[PASS] A5-502: A5-502 - 모의 자동 검사
+[PASS] A7-400: A7-400 - 모의 자동 검사
+[PASS] R8-then: R8-then - 모의 자동 검사
+[PASS] baseline:A1: baseline:A1 - 모의 자동 검사
+[PASS] D2-invalid-pin: D2-invalid-pin - 모의 자동 검사
+[PASS] baseline:R1: baseline:R1 - 모의 자동 검사
+[PASS] baseline:R4: baseline:R4 - 모의 자동 검사
+[PASS] D1-stream: D1-stream - 모의 자동 검사
+[PASS] A5-voice: A5-voice - 모의 자동 검사
+[PASS] A8-down: A8-down - 모의 자동 검사
+[PASS] baseline:R3: baseline:R3 - 모의 자동 검사
+[PASS] A9-502: A9-502 - 모의 자동 검사
+[PASS] A9-response: A9-response - 모의 자동 검사
+[PASS] A8-up: A8-up - 모의 자동 검사
+[PASS] D2-17: D2-17 - 모의 자동 검사
+[PASS] R2-step-bounds-local: R2-step-bounds-local - 모의 자동 검사
+[PASS] baseline:A4: baseline:A4 - 모의 자동 검사
+[PASS] A6-400: A6-400 - 모의 자동 검사
+[PASS] A8-502: A8-502 - 모의 자동 검사
+[PASS] A9-400: A9-400 - 모의 자동 검사
+[PASS] A5-device: A5-device - 모의 자동 검사
+[PASS] baseline:A5: baseline:A5 - 모의 자동 검사
+[PASS] A8-right: A8-right - 모의 자동 검사
+[PASS] R5-empty-args: R5-empty-args - 모의 자동 검사
+[PASS] baseline:A2: baseline:A2 - 모의 자동 검사
+[PASS] R2-invalid-direction-local: R2-invalid-direction-local - 모의 자동 검사
+[PASS] A6-stream: A6-stream - 모의 자동 검사
+[PASS] A7-right: A7-right - 모의 자동 검사
+[PASS] baseline:A3: baseline:A3 - 모의 자동 검사
+[PASS] D5-invalid-json: D5-invalid-json - 모의 자동 검사
+[PASS] D3-empty-text: D3-empty-text - 모의 자동 검사
+[PASS] A7-left: A7-left - 모의 자동 검사
+[PASS] R5-direction: R5-direction - 모의 자동 검사
+[PASS] D2-27: D2-27 - 모의 자동 검사
+[PASS] D4-response: D4-response - 모의 자동 검사
+[PASS] A4-two-three: A4-two-three - 모의 자동 검사
+[PASS] A7-502: A7-502 - 모의 자동 검사
+[PASS] R5-guess: R5-guess - 모의 자동 검사
+[PASS] baseline:R2: baseline:R2 - 모의 자동 검사
+[PASS] D3-response: D3-response - 모의 자동 검사
+[PASS] A8-400: A8-400 - 모의 자동 검사
+[PASS] R9-source-comparison: R9-source-comparison - 모의 자동 검사
+[PASS] D5-format: D5-format - 모의 자동 검사
+[PASS] R1-unknown-tool-local: R1-unknown-tool-local - 모의 자동 검사
+[PASS] baseline:R5: baseline:R5 - 모의 자동 검사
+[PASS] R1-malformed-json-local: R1-malformed-json-local - 모의 자동 검사
+[PASS] R5-guess-correction: R5-guess-correction - 모의 자동 검사
+[PASS] A8-left: A8-left - 모의 자동 검사
+[PASS] A6-502: A6-502 - 모의 자동 검사
+[PASS] R1-malformed-json-local: 깨진 JSON의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-unknown-tool-local: 알 수 없는 tool의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-invalid-direction-local: 잘못된 방향의 ask 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-step-bounds-local: 잘못된 칸 수의 정수 범위 보정 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 / 근거: observed.txt
+[PASS] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / YOLO 추론 실패 시 500 yolo_failed 응답 확인 / 근거: observed.txt
+[PASS] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / VLM 추론 실패 시 500 vlm_failed 응답 확인 / 근거: observed.txt
+[PASS] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / PC LLM 추론 실패 시 500 llm_failed 응답 확인 / 근거: observed.txt
+[PASS] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 잘못된 음성 응답에서 502 invalid_device_response 확인 / 근거: observed.txt
+[PASS] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 실제 카메라 영상과 대시보드 스냅샷 확인 / 근거: observed.txt
+[PASS] D2-physical: 좌우 LED 점멸 직접 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 좌우 LED 점멸 직접 확인 / 근거: observed.txt
+[PASS] D3-physical: OLED 네 방향 표시 직접 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / OLED 네 방향 표시 직접 확인 / 근거: observed.txt
+[PASS] D4-speech: PTT 발화와 STT 텍스트 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / PTT 발화와 STT 텍스트 확인 / 근거: observed.txt
+[PASS] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기 LLM 추론 실패 시 500 오류 응답 확인 / 근거: observed.txt
+[PASS] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 / 근거: observed.txt
+[PASS] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 / 근거: observed.txt
+[PASS] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 / 근거: observed.txt
+[PASS] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 네 방향 OLED·좌우 LED 및 연속 출력 확인 / 근거: observed.txt
+[PASS] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / PTT 녹음과 인식·seq·무음·최신값 확인 / 근거: observed.txt
+[PASS] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 / 근거: observed.txt
+[PASS] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 / 근거: observed.txt
+[PASS] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 / 근거: observed.txt
+[PASS] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 / 근거: observed.txt
+[PASS] F302: 음성 되묻기와 후속 답변 시나리오 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 음성 되묻기와 후속 답변 시나리오 / 근거: observed.txt
+[PASS] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 화면의 연결·처리 상태 및 장애 후 history 보존 / 근거: observed.txt
+[PASS] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기 장애 격리와 OLED 실패 동작 관찰 / 근거: observed.txt
+[PASS] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 기기별 대화 이력 관리와 완료 후 초기화 관찰 / 근거: observed.txt
+[PASS] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 방향별 OLED·LED와 연속 출력 순서 관찰 / 근거: observed.txt
+[PASS] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 텍스트·실제 음성의 동일한 도구 및 규칙 비교 / 근거: observed.txt
+[PASS] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 로컬과 기기 응답 문구 및 도구 인자 비교 / 근거: observed.txt
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[PASS] A1 (자동)
+[PASS] A2 (자동)
+[PASS] A3 (자동+수동)
+[PASS] A4 (자동+수동)
+[PASS] A5 (자동+수동)
+[PASS] A6 (자동)
+[PASS] A7 (자동)
+[PASS] A8 (자동)
+[PASS] A9 (자동+수동)
+[PASS] D1 (자동+수동)
+[PASS] D2 (자동+수동)
+[PASS] D3 (자동+수동)
+[PASS] D4 (자동+수동)
+[PASS] D5 (자동+수동)
+[PASS] R1 (자동+수동)
+[PASS] R2 (자동+수동)
+[PASS] R3 (자동)
+[PASS] R4 (자동)
+[PASS] R5 (자동)
+[PASS] R6 (자동+수동)
+[PASS] R7 (수동)
+[PASS] R8 (자동+수동)
+[PASS] R9 (자동+수동)
+[PASS] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmp_6mgcqqo\result; 자동 검사와 명시된 수동 확인을 포함해 필수 항목 통과.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[PASS] D3-physical: OLED 네 방향 표시 직접 확인 - 수동 확인: tester / 2026-11-22T20:00:00+09:00 / OLED에서 네 방향 표시를 확인 / 근거: evidence.txt
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[PASS] D2-physical: 좌우 LED 점멸 직접 확인 - 수동 확인: 직접 확인자 / 2026-11-22T20:00:00+09:00 / 좌우 LED의 세 번 점멸을 확인함 / 근거: observation.txt
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+빈 양식: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpem3gp4ce\manual.json (확인한 항목만 작성하세요. 빈 항목은 PASS가 아닙니다.)
+[PASS] A7-400: bad request
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-D5: 기기 HTTP 검사 - --device IP 옵션이 없습니다.
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmp3_rhpnt_\result; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[PASS] A6-400: 잘못된 요청 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] A7-400: 잘못된 요청 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] A8-400: 잘못된 요청 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] A9-400: 잘못된 요청 - HTTP 400; response={'error': 'invalid_request'}
+[PASS] A6-502: 연결할 수 없는 기기 - HTTP 502; response={'error': 'camera_unreachable'}
+[PASS] A7-502: 연결할 수 없는 기기 - HTTP 502; response={'error': 'device_unreachable'}
+[PASS] A8-502: 연결할 수 없는 기기 - HTTP 502; response={'error': 'device_unreachable'}
+[PASS] A9-502: 연결할 수 없는 기기 - HTTP 502; response={'error': 'device_unreachable'}
+[PASS] A5-502: 연결할 수 없는 기기 - HTTP 502; response={'error': 'device_llm_unreachable'}
+[PASS] A7-400: bad request - HTTP 400
+[SKIP] D2-physical: physical - manual
+[FAIL] A8-400: bad request - HTTP 200
+[SKIP] A1-A5-baseline: 2회차 API 기존 검사 - 시나리오 부분 검사에서 생략
+[SKIP] D1-D5-http: 기기 기본 HTTP 및 LED/OLED 요청 - 시나리오 부분 검사에서 생략
+[PASS] R5-direction: 합성 이력
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpwpg1fxbx\result; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[PASS] R1-malformed-json-local: 깨진 JSON의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-unknown-tool-local: 알 수 없는 tool의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-invalid-direction-local: 잘못된 방향의 ask 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[FAIL] R2-step-bounds-local: 잘못된 칸 수의 정수 범위 보정 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[FAIL] R1-malformed-json-local: 깨진 JSON의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[FAIL] R1-unknown-tool-local: 알 수 없는 tool의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[FAIL] R2-invalid-direction-local: 잘못된 방향의 ask 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[FAIL] R2-step-bounds-local: 잘못된 칸 수의 정수 범위 보정 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpo23174cj\full; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-D5: 기기 HTTP 검사 - --device IP 옵션이 없습니다.
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpo23174cj\quick; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+[PASS] R1-malformed-json-local: 깨진 JSON의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-unknown-tool-local: 알 수 없는 tool의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-invalid-direction-local: 잘못된 방향의 ask 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-step-bounds-local: 잘못된 칸 수의 정수 범위 보정 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / 검사 대상 PC 서버가 동일 소스로 재시작됨을 확인 / 근거: server-restart.txt
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D3-physical: OLED 네 방향 표시 직접 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[PASS] R1-malformed-json-local: 깨진 JSON의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R1-unknown-tool-local: 알 수 없는 tool의 describe 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-invalid-direction-local: 잘못된 방향의 ask 대체 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[PASS] R2-step-bounds-local: 잘못된 칸 수의 정수 범위 보정 - 로컬 파서 단위 검사 (실행 중인 서버 버전과 별개)
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[PASS] D3-physical: OLED 네 방향 표시 직접 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / OLED 확인 / 근거: observation.txt
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[PASS] D3-physical: OLED 네 방향 표시 직접 확인 - 수동 확인: 확인자 / 2026-11-22T20:00:00+09:00 / OLED 확인 / 근거: source.txt
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R1-R2-server-version-manual: 실행 중 PC 서버를 검증 대상 로컬 소스로 재시작했음을 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A3-500-manual: YOLO 추론 실패 시 500 yolo_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A4-500-manual: VLM 추론 실패 시 500 vlm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A5-500-manual: PC LLM 추론 실패 시 500 llm_failed 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] A9-invalid-manual: 잘못된 음성 응답에서 502 invalid_device_response 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-physical: 실제 카메라 영상과 대시보드 스냅샷 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D2-physical: 좌우 LED 점멸 직접 확인 - 별도 실물 또는 화면 확인 필요
+[PASS] D3-physical: OLED 네 방향 표시 직접 확인 - 수동 확인: 다은 / 2026-11-22T20:00:00+09:00 / OLED 방향 표시를 직접 확인함 / 근거: physical result.txt
+[SKIP] D4-speech: PTT 발화와 STT 텍스트 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] D5-failure-manual: 기기 LLM 추론 실패 시 500 오류 응답 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F101: 기존 API·도구·규칙과 2~3문장 설명·제안·연속 이동 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F102: 카메라·LED·OLED 기기 서버 및 출력 독립성 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F103: 기기 등록·영상 중계·탭별 도구 호출과 이력 분리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F104: 네 방향 OLED·좌우 LED 및 연속 출력 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F201: PTT 녹음과 인식·seq·무음·최신값 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F202: 음성 자동 입력·전송·처리 중 대기·장애 표시 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F203: 기기 LLM 스키마·추론·응답 및 모델 로딩 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F204: 기기 텍스트와 음성에 공통 규칙 적용 및 오류 격리 확인 - 별도 실물 또는 화면 확인 필요
+[SKIP] F301: 텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F302: 음성 되묻기와 후속 답변 시나리오 - 별도 실물 또는 화면 확인 필요
+[SKIP] F303: 화면의 연결·처리 상태 및 장애 후 history 보존 - 별도 실물 또는 화면 확인 필요
+[SKIP] R6-manual: 기기 장애 격리와 OLED 실패 동작 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R7-manual: 기기별 대화 이력 관리와 완료 후 초기화 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R8-manual: 방향별 OLED·LED와 연속 출력 순서 관찰 - 별도 실물 또는 화면 확인 필요
+[SKIP] R9-manual: 텍스트·실제 음성의 동일한 도구 및 규칙 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] R10-manual: 로컬과 기기 응답 문구 및 도구 인자 비교 - 별도 실물 또는 화면 확인 필요
+[SKIP] D1-D5: 기기 HTTP 검사 - --device IP 옵션이 없습니다.
+번호별 결과 (수동 관찰은 수동 확인으로 표시):
+[SKIP] A1 (자동)
+[SKIP] A2 (자동)
+[SKIP] A3 (자동+수동)
+[SKIP] A4 (자동+수동)
+[SKIP] A5 (자동+수동)
+[SKIP] A6 (자동)
+[SKIP] A7 (자동)
+[SKIP] A8 (자동)
+[SKIP] A9 (자동+수동)
+[SKIP] D1 (자동+수동)
+[SKIP] D2 (자동+수동)
+[SKIP] D3 (자동+수동)
+[SKIP] D4 (자동+수동)
+[SKIP] D5 (자동+수동)
+[SKIP] R1 (자동+수동)
+[SKIP] R2 (자동+수동)
+[SKIP] R3 (자동)
+[SKIP] R4 (자동)
+[SKIP] R5 (자동)
+[SKIP] R6 (자동+수동)
+[SKIP] R7 (수동)
+[SKIP] R8 (자동+수동)
+[SKIP] R9 (자동+수동)
+[SKIP] R10 (자동+수동)
+결과: C:\Users\Home\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{eedf07b3-aa7e-4c4f-89bb-e9b2726e7c77}\Temp\tmpf_q0vviz\result; SKIP 또는 미구현 검사가 있어 전체 요구사항 PASS가 아닙니다.
+종료 코드 0은 실행한 검사에 FAIL이 없다는 뜻이며 SKIP은 포함되지 않습니다.
+
+camera unavailable
+Traceback (most recent call last):
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\core_pjt\device_server.py", line 156, in do_GET
+    frame = hardware.next_frame(None)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\tests\test_device_server.py", line 139, in fail_camera
+    raise RuntimeError('no camera')
+RuntimeError: no camera
+GPIO unavailable
+Traceback (most recent call last):
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\core_pjt\device_server.py", line 182, in do_GET
+    hardware.blink(int(pins[0]))
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\tests\test_device_server.py", line 105, in fail
+    raise RuntimeError('missing gpio')
+RuntimeError: missing gpio
+LLM unavailable
+Traceback (most recent call last):
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\core_pjt\device_server.py", line 263, in do_POST
+    result = json.loads(voice.infer(messages))
+                        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\tests\test_device_server.py", line 160, in fail
+    raise RuntimeError('inference failed')
+RuntimeError: inference failed
+voice unavailable
+Traceback (most recent call last):
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\core_pjt\device_server.py", line 206, in do_GET
+    self.send_json(voice.get_voice())
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\tests\test_device_server.py", line 129, in fail_voice
+    raise RuntimeError('no PTT')
+RuntimeError: no PTT
+PTT/STT failed: STT failed
+VLM response failed format checks (attempt 1/2)
+VLM response failed format checks (attempt 2/2)
+vlm inference failed
+Traceback (most recent call last):
+  File "C:\Users\Home\OneDrive\바탕 화면\관통\AI_Core_3\core_pjt\dashboard_server.py", line 182, in image_request
+    raise ValueError('VLM output did not meet description format')
+ValueError: VLM output did not meet description format
+VLM response failed format checks (attempt 1/2)
+usage: python.exe -m unittest [-h] [--url URL] [--quick] [--device IP]
+                              [--scenarios-only] [--device-contracts-only]
+                              [--manual-evidence MANUAL_EVIDENCE]
+                              [--write-manual-template WRITE_MANUAL_TEMPLATE]
+                              [--output OUTPUT]
+python.exe -m unittest: error: --device-contracts-only는 --device IP와 함께 단독으로 사용해야 합니다.
+usage: python.exe -m unittest [-h] [--url URL] [--quick] [--device IP]
+                              [--scenarios-only] [--device-contracts-only]
+                              [--manual-evidence MANUAL_EVIDENCE]
+                              [--write-manual-template WRITE_MANUAL_TEMPLATE]
+                              [--output OUTPUT]
+python.exe -m unittest: error: --quick과 --device는 함께 사용할 수 없습니다.
+usage: python.exe -m unittest [-h] [--url URL] [--quick] [--device IP]
+                              [--scenarios-only] [--device-contracts-only]
+                              [--manual-evidence MANUAL_EVIDENCE]
+                              [--write-manual-template WRITE_MANUAL_TEMPLATE]
+                              [--output OUTPUT]
+python.exe -m unittest: error: --device-contracts-only는 --device IP와 함께 단독으로 사용해야 합니다.
+usage: python.exe -m unittest [-h] [--url URL] [--quick] [--device IP]
+                              [--scenarios-only] [--device-contracts-only]
+                              [--manual-evidence MANUAL_EVIDENCE]
+                              [--write-manual-template WRITE_MANUAL_TEMPLATE]
+                              [--output OUTPUT]
+python.exe -m unittest: error: --scenarios-only는 --device IP와 함께 사용하며 --quick과 함께 쓸 수 없습니다.
+usage: python.exe -m unittest [-h] [--url URL] [--quick] [--device IP]
+                              [--scenarios-only] [--device-contracts-only]
+                              [--manual-evidence MANUAL_EVIDENCE]
+                              [--write-manual-template WRITE_MANUAL_TEMPLATE]
+                              [--output OUTPUT]
+python.exe -m unittest: error: --quick과 --device는 함께 사용할 수 없습니다.
+----------------------------------------------------------------------
+Ran 194 tests in 3.823s
+
+OK

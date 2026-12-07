@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-11-22T21:29:22.099396+09:00",
+  "scope": "수정 후 로컬 자동 검사. 실제 Pi 동작은 별도",
+  "python_version": "3.11.9",
+  "python_tests": 194,
+  "python_exit": 0,
+  "browser_tests": [
+    {
+      "test": "test_voice_events.cjs",
+      "exit_code": 0
+    },
+    {
+      "test": "test_device_outputs.cjs",
+      "exit_code": 0
+    },
+    {
+      "test": "test_workflow_ui.cjs",
+      "exit_code": 0
+    },
+    {
+      "test": "test_camera_reconnect.cjs",
+      "exit_code": 0
+    },
+    {
+      "test": "test_mediapipe_cache.cjs",
+      "exit_code": 0
+    }
+  ]
+}

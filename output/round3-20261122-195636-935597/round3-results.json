@@ -1,0 +1,120 @@
+{
+  "scope": "quick",
+  "all_requirements_verified": false,
+  "results": [
+    {
+      "id": "A1-A5-baseline",
+      "title": "2회차 API 검증기 빠른 검사",
+      "status": "PASS",
+      "detail": "상세 증거: output\\round3-20261122-195636-935597\\baseline"
+    },
+    {
+      "id": "A6-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A7-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A8-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A9-400",
+      "title": "잘못된 요청",
+      "status": "PASS",
+      "detail": "HTTP 400; response={'error': 'invalid_request'}"
+    },
+    {
+      "id": "A6-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'camera_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A7-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A8-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A9-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "A5-502",
+      "title": "연결할 수 없는 기기",
+      "status": "PASS",
+      "detail": "HTTP 502; response={'error': 'device_llm_unreachable', 'ip': '192.0.2.1'}"
+    },
+    {
+      "id": "D1-physical",
+      "title": "실제 카메라 영상과 대시보드 스냅샷 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D2-physical",
+      "title": "좌우 LED 점멸 직접 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D3-physical",
+      "title": "OLED 네 방향 표시 직접 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D4-speech",
+      "title": "PTT 발화와 STT 텍스트 확인",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F301",
+      "title": "텍스트·음성 move/describe/ask와 연속 이동 전체 시나리오",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F302",
+      "title": "음성 되묻기와 후속 답변 시나리오",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "F303",
+      "title": "화면의 연결·처리 상태 및 장애 후 history 보존",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "R6-R10",
+      "title": "기기 탭 실제 UI 출력 및 모든 규칙 세부 항목",
+      "status": "SKIP",
+      "detail": "별도 실물 또는 화면 확인 필요"
+    },
+    {
+      "id": "D1-D5",
+      "title": "기기 HTTP 검사",
+      "status": "SKIP",
+      "detail": "--device IP 옵션이 없습니다."
+    }
+  ]
+}

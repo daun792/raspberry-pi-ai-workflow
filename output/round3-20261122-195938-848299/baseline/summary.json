@@ -1,0 +1,140 @@
+{
+  "started_at": "2026-11-22T19:59:38.853984+09:00",
+  "ended_at": "2026-11-22T20:01:23.203714+09:00",
+  "url": "http://127.0.0.1:8034",
+  "quick": false,
+  "groups": {
+    "baseline43": {
+      "passed": 43,
+      "total": 43
+    },
+    "input_regression": {
+      "passed": 21,
+      "total": 21
+    },
+    "diagnostics": {
+      "passed": 56,
+      "total": 56
+    },
+    "eight_questions": {
+      "passed": 8,
+      "total": 8
+    },
+    "eight_format": {
+      "passed": 8,
+      "total": 8
+    },
+    "rule_regression": {
+      "passed": 19,
+      "total": 19
+    },
+    "regression_format": {
+      "passed": 76,
+      "total": 76
+    },
+    "quality_format": {
+      "passed": 4,
+      "total": 4
+    },
+    "source_regression": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "baseline_expected_checks": 43,
+  "baseline_check_count_valid": true,
+  "passed": 236,
+  "total": 236,
+  "eight_questions": {
+    "measured": 8,
+    "before_rules_correct": 7,
+    "after_rules_correct": 8,
+    "rows": [
+      {
+        "id": "q1",
+        "prompt": "앞에 뭐가 있어?",
+        "expected_tool": "describe",
+        "expected_args": {},
+        "before_rules": false,
+        "after_rules": true
+      },
+      {
+        "id": "q2",
+        "prompt": "사람이 몇 명이야?",
+        "expected_tool": "describe",
+        "expected_args": {},
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q3",
+        "prompt": "오른쪽으로 3칸 가",
+        "expected_tool": "move",
+        "expected_args": {
+          "direction": "right",
+          "steps": 3
+        },
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q4",
+        "prompt": "아래로 한 칸만 가줘",
+        "expected_tool": "move",
+        "expected_args": {
+          "direction": "down",
+          "steps": 1
+        },
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q5",
+        "prompt": "왼쪽으로, 5칸 이동.",
+        "expected_tool": "move",
+        "expected_args": {
+          "direction": "left",
+          "steps": 5
+        },
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q6",
+        "prompt": "이쪽으로 2칸 이동해",
+        "expected_tool": "move",
+        "expected_args": {
+          "direction": "up",
+          "steps": 2
+        },
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q7",
+        "prompt": "저쪽으로 가",
+        "expected_tool": "ask",
+        "expected_args": {},
+        "before_rules": true,
+        "after_rules": true
+      },
+      {
+        "id": "q8",
+        "prompt": "버스 있는 쪽으로 가",
+        "expected_tool": "ask",
+        "expected_args": {},
+        "before_rules": true,
+        "after_rules": true
+      }
+    ],
+    "method": "동일 응답의 서버 parsed(파서 적용 후/규칙 전)와 final(규칙 후) 비교. 별도 모델 실행의 전후 비교가 아니다. ask의 steps 유무는 선택 정확도에서 동등하다."
+  },
+  "quality_observation_count": 5,
+  "limitations": [
+    "실제 HTTP/모델 응답의 관측치다. 모델 원문을 특정 도구로 강제하지 않는다.",
+    "잘린 JSON/모르는 도구/describe 강제 분기는 단위 테스트에서 검증한다.",
+    "A3/A4는 제공 sample.jpg, A5는 별도 통제 Text를 사용한다. 실제 손/웹캠 시연이 아니다.",
+    "인원수 내용 품질 관찰은 API 형식/행동 PASS 점수에 합산하지 않는다."
+  ],
+  "all_passed": true
+}

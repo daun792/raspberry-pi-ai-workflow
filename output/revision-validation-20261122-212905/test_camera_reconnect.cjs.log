@@ -1,0 +1,2 @@
+PASS camera retries failures, recovers and stops retrying on removal
+
